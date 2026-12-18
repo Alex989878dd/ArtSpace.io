@@ -3,9 +3,30 @@
     // Store artwork form data
     let artworkTitle = $state("");
     let city = $state("");
+
+    // Store the marker coordinates
+    let lat = $state(0);
+    let lon = $state(0);
+
     // Handle artwork form submission
-    function addArtwork() {
-        console.log(artworkTitle, city);
+    async function addArtwork() {
+        const response = await fetch(
+            `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`,
+        );
+
+        const data = await response.json();
+
+        // Extract coordinates from the search result
+        if (data.results && data.results.length > 0) {
+            const latitude = data.results[0].latitude;
+            const longitude = data.results[0].longitude;
+            // Update the marker position
+            lat = latitude;
+            lon = longitude;
+        } 
+        else {
+            console.log("City not found");
+        }
     }
 </script>
 
@@ -33,4 +54,4 @@
     <button type="submit">Add Artwork</button>
 </form>
 
-<Globe lat={0} lon={0} />
+<Globe lat={lat} lon={lon} />
