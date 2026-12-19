@@ -4,8 +4,9 @@
 
     /** @type {HTMLDivElement} */
     let container;
-    // Receive geographical coordinates from the parent component
-    let { lat = 51.38, lon = -2.36 } = $props();
+    // Receive artwork data from the parent component
+    /** @type {{artworks: {title: string, city: string, lat: number, lon: number}[]}} */
+    let { artworks } = $props();
 
     // Start the sketch when the component loads
     onMount(() => {
@@ -25,21 +26,24 @@
                 p.noStroke();
                 p.sphere(200);
 
-                // Display a test marker on the globe
-                p.push();
+                // Display a marker for each artwork
+                for (let artwork of artworks) {
+                    p.push();
 
-                // Convert geographical coordinates to 3D coordinates
-                let theta = p.radians(lat);
-                let phi = p.radians(lon) + p.PI;
+                    // Convert geographical coordinates to 3D coordinates
+                    let theta = p.radians(artwork.lat);
+                    let phi = p.radians(artwork.lon) + p.PI;
 
-                let x = 200 * p.cos(theta) * p.cos(phi);
-                let y = -200 * p.sin(theta);
-                let z = -200 * p.cos(theta) * p.sin(phi);
+                    let x = 200 * p.cos(theta) * p.cos(phi);
+                    let y = -200 * p.sin(theta);
+                    let z = -200 * p.cos(theta) * p.sin(phi);
 
-                p.translate(x, y, z);
-                p.fill(255, 0, 0);
-                p.sphere(5);
-                p.pop();
+                    p.translate(x, y, z);
+                    p.fill(255, 0, 0);
+                    p.sphere(5);
+
+                    p.pop();
+                }
             };
         }, container);
 

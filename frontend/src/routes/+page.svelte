@@ -4,9 +4,7 @@
     let artworkTitle = $state("");
     let city = $state("");
 
-    // Store the marker coordinates
-    let lat = $state(0);
-    let lon = $state(0);
+
 
     // Handle artwork form submission
     async function addArtwork() {
@@ -20,14 +18,25 @@
         if (data.results && data.results.length > 0) {
             const latitude = data.results[0].latitude;
             const longitude = data.results[0].longitude;
-            // Update the marker position
-            lat = latitude;
-            lon = longitude;
-        } 
-        else {
+
+            // Add the artwork to the array
+            artworks.push({
+                title: artworkTitle,
+                city: city,
+                lat: latitude,
+                lon: longitude,
+            });
+
+            console.log($state.snapshot(artworks));
+
+        } else {
             console.log("City not found");
         }
     }
+
+    // Store submitted artworks
+    /** @type {{title: string, city: string, lat: number, lon: number}[]} */
+    let artworks = $state([]);
 </script>
 
 <h1>ArtSpace.io</h1>
@@ -54,4 +63,12 @@
     <button type="submit">Add Artwork</button>
 </form>
 
-<Globe lat={lat} lon={lon} />
+<Globe artworks={artworks} />
+
+<h2>Added Artworks</h2>
+
+<ul>
+    {#each artworks as artwork}
+        <li>{artwork.title} — {artwork.city}</li>
+    {/each}
+</ul>
