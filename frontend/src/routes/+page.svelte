@@ -4,8 +4,6 @@
     let artworkTitle = $state("");
     let city = $state("");
 
-
-
     // Handle artwork form submission
     async function addArtwork() {
         const response = await fetch(
@@ -28,7 +26,6 @@
             });
 
             console.log($state.snapshot(artworks));
-
         } else {
             console.log("City not found");
         }
@@ -39,36 +36,88 @@
     let artworks = $state([]);
 </script>
 
-<h1>ArtSpace.io</h1>
-<p>Explore artworks around the world</p>
+<header>
+    <h1>ArtSpace.io</h1>
+    <p>Explore artworks around the world</p>
+</header>
 
-<h2>Add Artwork</h2>
+<main>
+    <section class="globe">
+        <Globe {artworks} />
+    </section>
 
-<form
-    onsubmit={(event) => {
-        event.preventDefault();
-        addArtwork();
-    }}
->
-    <label>
-        Artwork title:
-        <input type="text" bind:value={artworkTitle} required />
-    </label>
+    <aside>
+        <h2>Add Artwork</h2>
 
-    <label>
-        City:
-        <input type="text" bind:value={city} required />
-    </label>
+        <form
+            onsubmit={(event) => {
+                event.preventDefault();
+                addArtwork();
+            }}
+        >
+            <label>
+                Artwork title:
+                <input type="text" bind:value={artworkTitle} required />
+            </label>
 
-    <button type="submit">Add Artwork</button>
-</form>
+            <label>
+                City:
+                <input type="text" bind:value={city} required />
+            </label>
 
-<Globe artworks={artworks} />
+            <button type="submit">Add Artwork</button>
+        </form>
 
-<h2>Added Artworks</h2>
+        <h2>Added Artworks</h2>
 
-<ul>
-    {#each artworks as artwork}
-        <li>{artwork.title} — {artwork.city}</li>
-    {/each}
-</ul>
+        <ul>
+            {#each artworks as artwork}
+                <li>{artwork.title} — {artwork.city}</li>
+            {/each}
+        </ul>
+    </aside>
+</main>
+
+<style>
+
+    * {
+        font-family: Helvetica, sans-serif;
+    }
+    /* Centre the page header */
+    header {
+        text-align: center;
+    }
+
+    /* Arrange the globe and sidebar horizontally */
+    main {
+        display: flex;
+        gap: 24px;
+        padding: 20px;
+    }
+
+    .globe {
+        flex: 7;
+        min-width: 0;
+    }
+
+    aside {
+        flex: 3;
+    }
+
+    /* Arrange form elements vertically */
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    button {
+        align-self: flex-end;
+    }
+</style>
